@@ -73,7 +73,7 @@ const MatrixVisualizer: React.FC<MatrixVisualizerProps> = ({ language = 'id' }) 
         Interaction Matrix (Payoff Grid)
       </h3>
       <div className="flex-1 w-full min-h-0">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" minWidth={100} minHeight={100}>
           <ScatterChart margin={{ top: 20, right: 30, bottom: 50, left: 40 }}>
             <XAxis 
               type="number" 

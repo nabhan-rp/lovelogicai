@@ -168,7 +168,7 @@ const AnalyzerTool: React.FC<AnalyzerToolProps> = ({ settings, state, setState }
         <div className="bg-gray-900 border border-gray-700 p-4 rounded-lg flex flex-col h-1/3 min-h-[200px]">
            <h3 className="text-code-string font-mono text-xs uppercase mb-2 text-center">&lt;MetricsVisualization /&gt;</h3>
            <div className="flex-1 w-full min-h-0">
-             <ResponsiveContainer width="100%" height="100%">
+             <ResponsiveContainer width="100%" height="100%" minWidth={100} minHeight={100}>
                 <BarChart data={chartData} margin={{top: 5, right: 10, left: -20, bottom: 0}}>
                   <XAxis dataKey="name" stroke="#8b949e" tick={{fontSize: 12}} />
                   <YAxis stroke="#8b949e" tick={{fontSize: 10}} domain={[0, 100]} />

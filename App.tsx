@@ -158,7 +158,7 @@ function App() {
                 : 'border-gray-700 text-gray-500 hover:border-gray-500'
             }`}
           >
-            {settings.useDeepSeekPersona ? 'MODE: DEEPSEEK' : 'MODE: GEMINI'}
+            {settings.useDeepSeekPersona ? 'STYLE: STRICT LOGIC' : 'STYLE: FRIENDLY'}
           </button>
 
            <button 
@@ -205,77 +205,85 @@ function App() {
 
       {/* Main Content */}
       <main className="flex-1 p-4 overflow-hidden relative">
-        <div className={`h-full ${activeTab === 'dashboard' ? 'block' : 'hidden'}`}>
-          <div className="max-w-4xl mx-auto space-y-6 animate-fade-in overflow-y-auto h-full pb-10">
-            <div className="bg-gray-900 border border-gray-700 rounded-lg p-6">
-              <h2 className="text-2xl text-white font-bold mb-2">{t.status}: <span className="text-code-accent">ONLINE</span></h2>
-              <p className="text-gray-400 mb-4">
-                {t.protocol}: <span className="text-code-string">{t.protocolName(settings.targetGender)}</span>
-              </p>
-              
-              {/* Stats Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="bg-gray-800 p-4 rounded border border-gray-700 text-center">
-                  <div className="text-3xl font-mono text-code-keyword mb-1">-100</div>
-                  <div className="text-xs text-gray-500 uppercase">Baperan (Sensitive)</div>
-                </div>
-                <div className="bg-gray-800 p-4 rounded border border-gray-700 text-center">
-                  <div className="text-3xl font-mono text-code-accent mb-1">50</div>
-                  <div className="text-xs text-gray-500 uppercase">Friendly (Public)</div>
-                </div>
-                <div className="bg-gray-800 p-4 rounded border border-gray-700 text-center">
-                  <div className="text-3xl font-mono text-code-string mb-1">100</div>
-                  <div className="text-xs text-gray-500 uppercase">Tidak Peka (Latency)</div>
-                </div>
-              </div>
-              
-              <MatrixVisualizer language={settings.language} />
-              
-              {/* Dictionary/Hints Section */}
-              <div className="mt-8 pt-6 border-t border-gray-700">
-                <h3 className="text-code-function font-mono text-lg mb-4">{t.glossary} <span className="text-gray-500 text-sm">({t.glossaryDesc})</span></h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-mono">
-                  <div className="bg-gray-800/50 p-3 rounded">
-                    <span className="text-code-keyword">Bandwidth</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Frekuensi Chat / Perhatian' : 'Chat Frequency / Attention'}</span>
+        {/* Conditional Rendering to prevent Recharts warnings */}
+        
+        {activeTab === 'dashboard' && (
+          <div className="h-full">
+            <div className="max-w-4xl mx-auto space-y-6 animate-fade-in overflow-y-auto h-full pb-10">
+              <div className="bg-gray-900 border border-gray-700 rounded-lg p-6">
+                <h2 className="text-2xl text-white font-bold mb-2">{t.status}: <span className="text-code-accent">ONLINE</span></h2>
+                <p className="text-gray-400 mb-4">
+                  {t.protocol}: <span className="text-code-string">{t.protocolName(settings.targetGender)}</span>
+                </p>
+                
+                {/* Stats Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                  <div className="bg-gray-800 p-4 rounded border border-gray-700 text-center">
+                    <div className="text-3xl font-mono text-code-keyword mb-1">-100</div>
+                    <div className="text-xs text-gray-500 uppercase">Baperan (Sensitive)</div>
                   </div>
-                  <div className="bg-gray-800/50 p-3 rounded">
-                    <span className="text-code-keyword">Latency</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Waktu Balas Chat' : 'Reply Time / Delay'}</span>
+                  <div className="bg-gray-800 p-4 rounded border border-gray-700 text-center">
+                    <div className="text-3xl font-mono text-code-accent mb-1">50</div>
+                    <div className="text-xs text-gray-500 uppercase">Friendly (Public)</div>
                   </div>
-                  <div className="bg-gray-800/50 p-3 rounded">
-                    <span className="text-code-keyword">Firewall</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Sikap Dingin / Cemburu / Jaga Jarak' : 'Trust Issues / Guard Up'}</span>
-                  </div>
-                  <div className="bg-gray-800/50 p-3 rounded">
-                    <span className="text-code-keyword">Encryption</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Kode-kodean / Gengsi / Rahasia' : 'Hidden Feelings / Secrets'}</span>
-                  </div>
-                  <div className="bg-gray-800/50 p-3 rounded">
-                    <span className="text-code-keyword">DDoS Attack</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Love Bombing (Berlebihan)' : 'Love Bombing / Overwhelming'}</span>
-                  </div>
-                   <div className="bg-gray-800/50 p-3 rounded">
-                    <span className="text-code-keyword">404 Not Found</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Ghosting (Hilang)' : 'Ghosting'}</span>
+                  <div className="bg-gray-800 p-4 rounded border border-gray-700 text-center">
+                    <div className="text-3xl font-mono text-code-string mb-1">100</div>
+                    <div className="text-xs text-gray-500 uppercase">Tidak Peka (Latency)</div>
                   </div>
                 </div>
-              </div>
+                
+                <MatrixVisualizer language={settings.language} />
+                
+                {/* Dictionary/Hints Section */}
+                <div className="mt-8 pt-6 border-t border-gray-700">
+                  <h3 className="text-code-function font-mono text-lg mb-4">{t.glossary} <span className="text-gray-500 text-sm">({t.glossaryDesc})</span></h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-mono">
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <span className="text-code-keyword">Bandwidth</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Frekuensi Chat / Perhatian' : 'Chat Frequency / Attention'}</span>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <span className="text-code-keyword">Latency</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Waktu Balas Chat' : 'Reply Time / Delay'}</span>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <span className="text-code-keyword">Firewall</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Sikap Dingin / Cemburu / Jaga Jarak' : 'Trust Issues / Guard Up'}</span>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <span className="text-code-keyword">Encryption</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Kode-kodean / Gengsi / Rahasia' : 'Hidden Feelings / Secrets'}</span>
+                    </div>
+                    <div className="bg-gray-800/50 p-3 rounded">
+                      <span className="text-code-keyword">DDoS Attack</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Love Bombing (Berlebihan)' : 'Love Bombing / Overwhelming'}</span>
+                    </div>
+                     <div className="bg-gray-800/50 p-3 rounded">
+                      <span className="text-code-keyword">404 Not Found</span> <span className="text-gray-500">→</span> <span className="text-white">{settings.language === 'id' ? 'Ghosting (Hilang)' : 'Ghosting'}</span>
+                    </div>
+                  </div>
+                </div>
 
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
-        <div className={`h-full ${activeTab === 'analyzer' ? 'block' : 'hidden'}`}>
-          <AnalyzerTool 
-            settings={settings} 
-            state={analyzerState}
-            setState={setAnalyzerState}
-          />
-        </div>
+        {activeTab === 'analyzer' && (
+          <div className="h-full">
+            <AnalyzerTool 
+              settings={settings} 
+              state={analyzerState}
+              setState={setAnalyzerState}
+            />
+          </div>
+        )}
 
-        <div className={`h-full max-w-5xl mx-auto ${activeTab === 'chat' ? 'block' : 'hidden'}`}>
+        {activeTab === 'chat' && (
+          <div className="h-full max-w-5xl mx-auto">
              <ChatInterface 
                settings={settings} 
                messages={chatMessages}
                setMessages={setChatMessages}
                onClear={clearChatHistory}
              />
-        </div>
+          </div>
+        )}
       </main>
 
       {/* Footer */}

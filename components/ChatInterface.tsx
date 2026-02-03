@@ -18,10 +18,12 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ settings, messages, setMe
       ? (gender === 'Male' ? 'PRIA' : gender === 'Female' ? 'WANITA' : 'UMUM') 
       : (gender.toUpperCase());
 
+    const protocolName = mode ? 'STRICT_LOGIC_V1' : 'FRIENDLY_BOT_V2';
+
     if (lang === 'id') {
-      return `Sistem diinisialisasi.\nProtokol: ${mode ? 'DEEPSEEK_LOGIC' : 'GEMINI_FRIENDLY'}.\nTarget Analisis: ${targetLabel}.\n\nSiap menganalisis arsitektur hubungan. Silakan ceritakan situasi Anda.`;
+      return `Sistem diinisialisasi.\nProtokol: ${protocolName}.\nTarget Analisis: ${targetLabel}.\n\nSiap menganalisis arsitektur hubungan. Silakan ceritakan situasi Anda.`;
     }
-    return `System initialized.\nProtocol: ${mode ? 'DEEPSEEK_LOGIC' : 'GEMINI_FRIENDLY'}.\nTarget Analysis: ${targetLabel}.\n\nReady to analyze relationship architecture. Input situation data.`;
+    return `System initialized.\nProtocol: ${protocolName}.\nTarget Analysis: ${targetLabel}.\n\nReady to analyze relationship architecture. Input situation data.`;
   };
 
   const [loading, setLoading] = useState(false);
@@ -80,8 +82,8 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ settings, messages, setMe
   };
 
   const placeholderText = settings.language === 'id' 
-    ? (settings.useDeepSeekPersona ? "Tanya logika matriks..." : "Ceritakan situasinya...") 
-    : (settings.useDeepSeekPersona ? "Query logic matrix..." : "Describe the situation...");
+    ? (settings.useDeepSeekPersona ? "Tanya logika matriks (Strict Mode)..." : "Ceritakan situasinya...") 
+    : (settings.useDeepSeekPersona ? "Query strict logic matrix..." : "Describe the situation...");
 
   return (
     <div className="flex flex-col h-full bg-gray-900 rounded-lg overflow-hidden border border-gray-700">
