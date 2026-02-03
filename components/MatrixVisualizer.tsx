@@ -45,35 +45,59 @@ interface MatrixVisualizerProps {
 
 const MatrixVisualizer: React.FC<MatrixVisualizerProps> = ({ language = 'id' }) => {
   const labels = {
-    x: language === 'id' ? 'Partner A (Baperan <-> Ga Peka)' : 'Partner A (Sensitivity)',
-    y: language === 'id' ? 'Partner B (Posesif <-> Friendly)' : 'Partner B (Expressiveness)',
+    x: language === 'id' ? 'Partner A (Sifat/Inbound)' : 'Partner A (Traits)',
+    y: language === 'id' ? 'Partner B (Respon/Outbound)' : 'Partner B (Response)',
+  };
+
+  const getLabel = (value: any) => {
+    const val = Number(value);
+    if (language === 'id') {
+      if (val === -100) return 'Baperan (-100)';
+      if (val === -50) return 'Posesif (-50)';
+      if (val === 0) return 'Normal (0)';
+      if (val === 50) return 'Friendly (50)';
+      if (val === 100) return 'Gk Peka (100)';
+    } else {
+      if (val === -100) return 'Sensitive (-100)';
+      if (val === -50) return 'Possessive (-50)';
+      if (val === 0) return 'Normal (0)';
+      if (val === 50) return 'Friendly (50)';
+      if (val === 100) return 'Oblivious (100)';
+    }
+    return val.toString();
   };
 
   return (
-    <div className="w-full h-[400px] bg-code-bg border border-gray-700 rounded-lg p-4 flex flex-col" style={{ minHeight: '400px' }}>
+    <div className="w-full h-[500px] bg-code-bg border border-gray-700 rounded-lg p-4 flex flex-col" style={{ minHeight: '500px' }}>
       <h3 className="text-code-accent font-mono mb-2 text-center text-sm uppercase tracking-wider flex-shrink-0">
         Interaction Matrix (Payoff Grid)
       </h3>
       <div className="flex-1 w-full min-h-0">
         <ResponsiveContainer width="100%" height="100%">
-          <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+          <ScatterChart margin={{ top: 20, right: 30, bottom: 50, left: 40 }}>
             <XAxis 
               type="number" 
               dataKey="x" 
-              name="Partner A (Inbound)" 
+              name="Partner A" 
               domain={[-100, 100]} 
-              tickCount={5}
+              ticks={[-100, -50, 0, 50, 100]}
+              tickFormatter={getLabel}
               stroke="#8b949e"
-              label={{ value: labels.x, position: 'bottom', fill: '#8b949e' }}
+              height={60}
+              tick={{ fontSize: 10, fill: '#8b949e' }}
+              label={{ value: labels.x, position: 'insideBottom', offset: -10, fill: '#8b949e', fontSize: 12 }}
             />
             <YAxis 
               type="number" 
               dataKey="y" 
-              name="Partner B (Outbound)" 
+              name="Partner B" 
               domain={[-100, 100]} 
-              tickCount={5}
+              ticks={[-100, -50, 0, 50, 100]}
+              tickFormatter={getLabel}
               stroke="#8b949e"
-              label={{ value: labels.y, angle: -90, position: 'insideLeft', fill: '#8b949e' }}
+              width={100}
+              tick={{ fontSize: 10, fill: '#8b949e' }}
+              label={{ value: labels.y, angle: -90, position: 'insideLeft', style: { textAnchor: 'middle' }, fill: '#8b949e', fontSize: 12 }}
             />
             <ZAxis type="number" dataKey="z" range={[400, 400]} />
             <Tooltip 
@@ -82,9 +106,12 @@ const MatrixVisualizer: React.FC<MatrixVisualizerProps> = ({ language = 'id' }) 
                 if (active && payload && payload.length) {
                   const data = payload[0].payload;
                   return (
-                    <div className="bg-gray-800 border border-gray-600 p-2 rounded shadow-lg">
-                      <p className="text-white font-bold">{data.name}</p>
-                      <p className="text-gray-400 text-xs">Pos: [{data.x}, {data.y}]</p>
+                    <div className="bg-gray-800 border border-gray-600 p-3 rounded shadow-lg z-50">
+                      <p className="text-white font-bold mb-1">{data.name}</p>
+                      <div className="text-gray-300 text-xs space-y-1 font-mono">
+                        <p><span className="text-code-keyword">A:</span> {getLabel(data.x)}</p>
+                        <p><span className="text-code-function">B:</span> {getLabel(data.y)}</p>
+                      </div>
                     </div>
                   );
                 }
